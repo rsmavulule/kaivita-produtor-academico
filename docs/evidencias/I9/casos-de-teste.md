@@ -150,7 +150,7 @@ o controlo.
 - **Evidência:** `CT-07-01.png` da lista do comprador. `CT-07-02.png` de «Actor não encontrado.»
 - **Resultado observado:** A lista do comprador mostra só «Comprador Sintético da Avaliação», com Gestão. A Banca e a cooperativa respondem «Actor não encontrado.» Não há formulário de perfil desses actores.
 - **Classificação:** Aprovado.
-- **Observações:** Texto original do estudante, conservado: «Comprador não cria, nem altera dados de actores, produtos nem ofertas.» Reconciliação I9.3, por esclarecimento complementar do estudante: a conta de comprador não está globalmente impedida de criar actores. CT-07-01.png mostra o formulário Novo actor. Conta, papel comercial e representação são distintos. A conta não acede aos actores que não representa. Criar produtos e ofertas exige representação adequada e o papel Produtor no actor correspondente. 
+- **Observações:** Texto original do estudante, conservado: «Comprador não cria, nem altera dados de actores, produtos nem ofertas.» Reconciliação I9.3, por esclarecimento complementar do estudante: a conta de comprador não está globalmente impedida de criar actores. CT-07-01.png mostra o formulário Novo actor. Conta, papel comercial e representação são distintos. A conta não acede aos actores que não representa. Criar produtos e ofertas exige representação adequada e o papel Produtor no actor correspondente.
 
 ## CT-08 — Restrições da representação de consulta
 
@@ -241,7 +241,7 @@ o controlo.
   3. Carregar em Registar oferta.
 - **Resultado esperado:** A ficha fica com o distintivo Rascunho. Preço, quantidade e disponibilidade lêem-se «por preencher». Há o botão Publicar. Copiar o endereço da oferta.
 - **Evidência:** `CT-12-01.png` do rascunho.
-- **Resultado observado:** A ficha fica com o distintivo Rascunho. Preço, quantidade e disponibilidade lêem-se «por preencher». Há o botão Publicar. 
+- **Resultado observado:** A ficha fica com o distintivo Rascunho. Preço, quantidade e disponibilidade lêem-se «por preencher». Há o botão Publicar.
 - **Classificação:** Aprovado.
 - **Observações:**
 
