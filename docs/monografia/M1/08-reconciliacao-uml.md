@@ -1,0 +1,29 @@
+# 8. Reconciliação dos diagramas UML
+
+Os diagramas não foram modificados. Estão em `docs/srs/diagramas/`, com exportações SVG na pasta `svg/`. A comparação usa o código da tag `v1.0.0` e a leitura já registada em `docs/evidencias/I8.4/reconciliacao-uml.md`. As células abaixo que citam um rótulo foram confirmadas no XML do `.drawio` durante este dossier.
+
+Prioridade para a monografia: alta, se o texto ou a figura induzirem o leitor a um comportamento que o protótipo não tem; média, se a figura estiver incompleta mas a SRS e o código coincidirem; baixa, se for um rótulo impreciso sem efeito na leitura funcional.
+
+| Diagrama | Elemento | Implementação | Correspondência | Divergência | Correcção recomendada | Prioridade |
+| --- | --- | --- | --- | --- | --- | --- |
+| `01A-contexto-negocio.drawio` | Contexto de negócio do protótipo | O sistema implementado é o protótipo de publicação e consulta, não a solução comercial | Correspondência de âmbito, no nível do I8.4 | Não foi reextraído cada actor externo neste dossier | Usar a figura como contexto e remeter o detalhe ao diagrama 01B | Baixa |
+| `01B-casos-de-uso-sistema.drawio` | UC-01 a UC-08, com os nomes do ficheiro | Os oito casos estão implementados e constam como validados em `docs/evidencias/I8.4/matriz-casos-de-uso-final.md` | Correspondem | «Validar dados e propriedade da oferta» e «Aplicar filtros de pesquisa» são comportamentos internos, não casos numerados | Mantê-los como inclusão, como a nota do I8.4 | Baixa |
+| `01B-casos-de-uso-sistema.drawio` | Actor Administrador | Não há caso de uso de administração na interface. A conta cria-se por `backend/app/create_user.py` | Parcial | O administrador aparece desenhado | Dizer, na legenda, que é operação local e não caso de uso do protótipo | Média |
+| `02-classes.drawio` | `Actor` com `generalLocation`, sem área de actuação | Coluna `actors.coverage_area`, migração `0007` | Divergente | `coverage_area` existe no código e na SRS (RF-01) e falta no diagrama | Acrescentar `coverageArea`, distinto de `generalLocation` | Alta |
+| `02-classes.drawio` | `Product.imageRef` | `image_ref` mais `image_rights_ref`, instante e conta declarante, com `ck_products_image_rights` | Incompleto | A declaração de direitos não está desenhada | Acrescentar a declaração ou uma nota: a referência só é pública se a declaração for da mesma referência | Alta |
+| `02-classes.drawio` | `Offer` e `OfferStatus` | Tabela `offers` com os mesmos atributos comerciais e os quatro estados | Correspondem | Nenhuma nos atributos lidos | Nenhuma | — |
+| `02-classes.drawio` | Ausência de rasto de transição | Tabela `offer_status_events` | Divergente | O diagrama de classes não tem `OfferStatusEvent` | Acrescentar a classe como rasto, sem preço, texto ou contacto | Alta |
+| `02-classes.drawio` | `PublicationAuthorization` e chave a partir de `PublicContact` | Tabela de histórico, sem o valor do contacto, índice único parcial da vigente | Divergente de forma justificada | Uma chave única não conserva revogações | Manter o histórico na legenda, em vez de desenhar uma só FK vigente | Alta |
+| `02-classes.drawio` | `User.login` | Coluna `users.email` | Correspondem no papel | O nome do atributo difere. A SRS admite email/login | Dizer que o login implementado é o email | Baixa |
+| `04-componentes.drawio` | Aplicação Web Next.js, API REST FastAPI, Persistência PostgreSQL, Migrações Alembic | Os três processos e o Alembic do contentor `api` | Correspondem | A nota do diagrama diz, correctamente, que o Compose não é componente de negócio | Nenhuma na estrutura | — |
+| `04-componentes.drawio` | Conector com o rótulo `DLL / Migrações` | Não há DLL. As migrações são Alembic em Python | Divergente | O rótulo não descreve a implementação | Substituir o rótulo por SQL ou por Alembic | Média |
+| `04-componentes.drawio` | Conector `HTML / JSON` | O browser recebe HTML. O Next.js fala JSON com a API, no servidor | Simplificação aceitável | O desenho não mostra o BFF | Uma nota de que o JWT não sai para o JavaScript da página | Baixa |
+| `05-actividades.drawio` | Fluxo de actividades da publicação e da consulta | Os fluxos existem na API e na interface | Correspondência geral reportada no I8.4 | Não foi refeita a leitura de cada acção neste dossier | Conferir a legenda na redacção se o capítulo citar o diagrama | Média, só se for citado |
+| `06-sequencia.drawio` | Mensagem `7.1. 403 / 422` | Actor inexistente ou sem representação responde 404, «Actor não encontrado.» O 422 continua a ser erro de validação | Divergente | 403 revelaria a existência do recurso. A API foi mantida em 404 opaco | Substituir 403 por 404 na figura ou na legenda, e conservar 422 para validação | Alta |
+| `07-estados-oferta.drawio` | Rascunho, publicada, suspensa, retirada, transição `republicar [revalidar requisitos]` | Os quatro estados e `POST .../publish` a partir de `suspended` | Correspondem | Nenhuma na transição | Nenhuma | — |
+| `07-estados-oferta.drawio` | Nota: a enumeração e a republicação carecem de aprovação | A republicação está implementada e testada desde o I4 | Desactualizada | A nota contradiz o código da tag | Retirar a nota na versão da monografia | Alta |
+| `07-estados-oferta.drawio` | Disponibilidade desenhada à parte do ciclo, se a figura a tratar como atributo | `availability` é coluna, não estado de `OfferStatus` | Correspondem, na leitura do I8.4 | Confundir as duas no texto seria erro de redacção, não do código | Manter a distinção | Média |
+
+Não se recomenda acrescentar aos diagramas encomendas, frete, pagamentos, backoffice ou armazenamento de ficheiros. Essas exclusões continuam de fora do protótipo.
+
+Há também `02-classes.svg` ao lado do `.drawio`. Qualquer correcção futura tem de actualizar o par, mais o SVG em `svg/`. Este dossier não os edita.
